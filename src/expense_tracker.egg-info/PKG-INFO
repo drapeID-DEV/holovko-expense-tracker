@@ -3,7 +3,13 @@ Name: expense-tracker
 Version: 0.1.0
 Summary: Personal expense tracker for importing and analyzing financial transactions
 Requires-Python: >=3.12
+Requires-Dist: pydantic
+Requires-Dist: pydantic-settings
+Requires-Dist: sqlalchemy>=2.0
+Requires-Dist: alembic>=1.13
 Provides-Extra: dev
 Requires-Dist: ruff; extra == "dev"
 Requires-Dist: pytest; extra == "dev"
 Requires-Dist: pre-commit; extra == "dev"
+Requires-Dist: mypy; extra == "dev"
+Requires-Dist: import-linter; extra == "dev"

@@ -15,3 +15,5 @@ repos:
                 - pydantic
                 - pydantic-settings
                 - pytest
+                - sqlalchemy>=2.0
+                - alembic>=1.13

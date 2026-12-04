@@ -15,3 +15,7 @@ class ParseError(SourceError):
 
 class ConfigError(ExpenseTrackerError):
     """Application configuration is invalid."""
+
+
+class StorageError(ExpenseTrackerError):
+    """An error occurred while accessing or modifying storage."""

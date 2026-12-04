@@ -4,7 +4,12 @@ name = "expense-tracker"
 version = "0.1.0"
 description = "Personal expense tracker for importing and analyzing financial transactions"
 requires-python = ">=3.12"
-dependencies = ["pydantic", "pydantic-settings"]
+dependencies = [
+    "pydantic",
+    "pydantic-settings",
+    "sqlalchemy>=2.0",
+    "alembic>=1.13",
+]
 
 [project.optional-dependencies]
 dev = ["ruff", "pytest", "pre-commit", "mypy", "import-linter"]
@@ -36,6 +41,7 @@ source_modules = ["expense_tracker.domain"]
 forbidden_modules = [
     "expense_tracker.services",
     "expense_tracker.sources",
+    "expense_tracker.storage",
     "expense_tracker.cli",
 ]
 
@@ -44,6 +50,17 @@ name = "Services do not know adapters"
 type = "forbidden"
 source_modules = ["expense_tracker.services"]
 forbidden_modules = [
+    "expense_tracker.sources",
+    "expense_tracker.storage",
+    "expense_tracker.cli",
+]
+
+[[tool.importlinter.contracts]]
+name = "Storage is independent of services and sources"
+type = "forbidden"
+source_modules = ["expense_tracker.storage"]
+forbidden_modules = [
+    "expense_tracker.services",
     "expense_tracker.sources",
     "expense_tracker.cli",
 ]

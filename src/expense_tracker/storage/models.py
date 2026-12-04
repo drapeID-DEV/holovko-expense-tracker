@@ -1,6 +1,6 @@
 from datetime import UTC, datetime
 
-from sqlalchemy import DateTime, Integer, String, UniqueConstraint
+from sqlalchemy import DateTime, Index, Integer, String, UniqueConstraint
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
@@ -24,6 +24,7 @@ class ExpenseRow(Base):
             "category",
             name="uq_expenses_title_category",
         ),
+        Index("ix_expenses_city", "city"),
     )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
